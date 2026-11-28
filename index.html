@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Root Motion TPS</title>
+    <link rel="stylesheet" href="/src/ui/hud.css" />
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+    <div id="loading"><div class="ld-inner"><span class="ld-title">Loading</span><span class="ld-bar"><i></i></span><span class="ld-note" id="ld-note">animation library</span></div></div>
+    <div id="hud" hidden></div>
+    <div id="click-to-play" hidden><div class="ctp-card"><strong>Click to play</strong><span>WASD move · Shift sprint · Ctrl crouch · Space jump<br/>LMB attack · Q roll · F physical hit · R ragdoll · Esc release</span></div></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+/* Tokens lifted from hosanna-ui (graphite + cyan ramps, OKLCH) so the debug
+   overlay matches the house design system without pulling in the React package. */
+:root {
+  --hos-graphite-0: oklch(13% 0.006 265);
+  --hos-graphite-50: oklch(17% 0.008 265);
+  --hos-graphite-100: oklch(21% 0.009 265);
+  --hos-graphite-150: oklch(25% 0.01 265);
+  --hos-graphite-200: oklch(28% 0.011 265);
+  --hos-graphite-300: oklch(31% 0.012 265);
+  --hos-graphite-500: oklch(52% 0.014 265);
+  --hos-graphite-600: oklch(68% 0.012 265);
+  --hos-graphite-900: oklch(96% 0.003 265);
+  --hos-cyan-500: oklch(72% 0.15 195);
+  --hos-cyan-400: oklch(77% 0.14 195);
+
+  --hos-bg: var(--hos-graphite-50);
+  --hos-surface: var(--hos-graphite-100);
+  --hos-surface-raised: var(--hos-graphite-150);
+  --hos-fg: var(--hos-graphite-900);
+  --hos-fg-muted: var(--hos-graphite-600);
+  --hos-fg-subtle: var(--hos-graphite-500);
+  --hos-border: var(--hos-graphite-300);
+  --hos-border-subtle: var(--hos-graphite-200);
+  --hos-accent: var(--hos-cyan-500);
+  --hos-radius-md: 6px;
+  --hos-radius-lg: 8px;
+  --hos-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --hos-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--hos-bg); }
+body { font-family: var(--hos-font-sans); color: var(--hos-fg); }
+#viewport { display: block; width: 100vw; height: 100vh; }
+
+#hud {
+  position: fixed; top: 12px; left: 12px;
+  min-width: 268px;
+  padding: 10px 12px;
+  font-family: var(--hos-font-mono);
+  font-size: 11.5px; line-height: 1.55;
+  color: var(--hos-fg-muted);
+  background: color-mix(in oklab, var(--hos-surface) 82%, transparent);
+  border: 1px solid var(--hos-border-subtle);
+  border-radius: var(--hos-radius-lg);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  user-select: none;
+}
+#hud[hidden] { display: none; }
+#hud .row { display: flex; justify-content: space-between; gap: 14px; }
+#hud .k { color: var(--hos-fg-subtle); }
+#hud .v { color: var(--hos-fg); }
+#hud .v.accent { color: var(--hos-accent); }
+#hud h4 {
+  margin: 10px 0 4px; font-family: var(--hos-font-sans); font-size: 10px;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--hos-fg-subtle);
+  font-weight: 600;
+}
+#hud h4:first-child { margin-top: 0; }
+#hud hr { border: 0; border-top: 1px solid var(--hos-border-subtle); margin: 9px 0; }
+
+.bar { position: relative; height: 5px; border-radius: 999px; background: var(--hos-graphite-200); overflow: hidden; margin: 2px 0 5px; }
+.bar > i { position: absolute; inset: 0 auto 0 0; background: var(--hos-accent); border-radius: 999px; }
+.bar.dim > i { background: var(--hos-graphite-500); }
+.sample { display: flex; justify-content: space-between; font-size: 10.5px; }
+.sample .n { color: var(--hos-fg); }
+.sample .w { color: var(--hos-accent); }
+
+#click-to-play, #loading {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: color-mix(in oklab, var(--hos-graphite-0) 72%, transparent);
+  backdrop-filter: blur(6px);
+  /* The overlay sits on top of the canvas but must not swallow the click that
+     requests pointer lock -- it is not a descendant of <canvas>, so a click it
+     absorbs never reaches the canvas listener and the game can never start. */
+  pointer-events: none;
+}
+#click-to-play[hidden], #loading[hidden] { display: none; }
+.ctp-card, .ld-inner {
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  padding: 22px 30px; text-align: center;
+  background: var(--hos-surface-raised);
+  border: 1px solid var(--hos-border);
+  border-radius: var(--hos-radius-lg);
+}
+.ctp-card strong { font-size: 15px; letter-spacing: 0.01em; }
+.ctp-card span, .ld-note { font-size: 12px; color: var(--hos-fg-muted); line-height: 1.7; font-family: var(--hos-font-mono); }
+.ld-title { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hos-fg-subtle); }
+.ld-bar { position: relative; width: 210px; height: 3px; background: var(--hos-graphite-200); border-radius: 999px; overflow: hidden; }
+.ld-bar > i { position: absolute; inset: 0 auto 0 0; width: 30%; background: var(--hos-accent); border-radius: 999px; animation: ld 1.1s ease-in-out infinite; }
+@keyframes ld { 0% { left: -32%; } 100% { left: 102%; } }
